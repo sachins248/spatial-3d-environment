@@ -1,0 +1,80 @@
+.searchContainer {
+    position: relative;
+    margin: 1rem var(--spacing-container);
+    z-index: 50;
+}
+
+.inputWrapper {
+    display: flex;
+    align-items: center;
+    background: black;
+    border: 1px solid white;
+    padding: 0.5rem 1rem;
+    width: 300px;
+    /* Expandable in real app */
+    transition: width 0.3s;
+}
+
+.inputWrapper:focus-within {
+    width: 400px;
+}
+
+.input {
+    background: transparent;
+    border: none;
+    color: white;
+    margin-left: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+    outline: none;
+}
+
+.searchIcon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.resultsArea {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    /* Or wider */
+    min-width: 600px;
+    background: #141414;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border: 1px solid #333;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skeletonCard {
+    width: 120px;
+    height: 160px;
+    background: linear-gradient(90deg, #1f1f1f 25%, #2a2a2a 50%, #1f1f1f 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+.noResults {
+    color: #999;
+    padding: 1rem;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

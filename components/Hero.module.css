@@ -1,0 +1,118 @@
+.hero {
+    position: relative;
+    height: 85vh;
+    /* Netflix style: large but sees content below */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Gradient to fade bottom into content and darken top for nav */
+.gradientOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom,
+            rgba(20, 20, 20, 0.3) 0%,
+            rgba(20, 20, 20, 0) 40%,
+            rgba(20, 20, 20, 0.4) 75%,
+            #141414 100%);
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    padding-bottom: 5rem;
+    width: 50%;
+    /* Content usually takes left half on desktop */
+}
+
+.title {
+    font-size: 4rem;
+    /* Big impact */
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.description {
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    border: none;
+    border-radius: 4px;
+    /* Netflix button radius */
+    padding: 0.8rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.btnPrimary {
+    background-color: white;
+    color: black;
+}
+
+.btnPrimary:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.btnSecondary {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+}
+
+.btnSecondary:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
+@media (max-width: 768px) {
+    .content {
+        width: 100%;
+        align-items: center;
+        /* Optionally center on mobile */
+        padding-top: 40vh;
+        /* Push content down */
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+}
